@@ -22,7 +22,7 @@ object OpenSourceNotices {
         OpenSourceNotice(
             id = "yt-dlp-ejs",
             name = "yt-dlp ejs",
-            version = "0.8.0",
+            version = "0.9.0",
             license = "Unlicense",
             usage = "Player-script solver used only by the YouTube adapter.",
             noticeText = UNLICENSE,
@@ -30,7 +30,7 @@ object OpenSourceNotices {
         OpenSourceNotice(
             id = "meriyah",
             name = "meriyah",
-            version = "6.1.4",
+            version = "7.4.2",
             license = "ISC",
             usage = "JavaScript parser bundled inside the solver.",
             noticeText = MERIYAH_ISC,

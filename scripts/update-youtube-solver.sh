@@ -8,8 +8,8 @@
 # scripts/verify-youtube-solver.mjs afterwards and update docs/THIRD_PARTY_NOTICES.md.
 set -euo pipefail
 
-VERSION="${1:-0.8.0}"
-EXPECTED_SHA256="${2:-79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4}"
+VERSION="${1:-0.9.0}"
+EXPECTED_SHA256="${2:-26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/app/src/main/assets/youtube-solver"
 WORK="$(mktemp -d)"

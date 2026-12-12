@@ -15,17 +15,17 @@ are part of the shipped files.
 
 | Component | Version | License | Source |
 | --- | --- | --- | --- |
-| yt-dlp ejs (`yt.solver.core.min.js`, `yt.solver.lib.min.js`) | 0.8.0 | Unlicense | <https://github.com/yt-dlp/ejs> |
-| meriyah (bundled inside `yt.solver.lib.min.js`) | 6.1.4 | ISC, Copyright (c) 2019 and later, KFlash and others | <https://github.com/meriyah/meriyah> |
+| yt-dlp ejs (`yt.solver.core.min.js`, `yt.solver.lib.min.js`) | 0.9.0 | Unlicense | <https://github.com/yt-dlp/ejs> |
+| meriyah (bundled inside `yt.solver.lib.min.js`) | 7.4.2 | ISC, Copyright (c) 2019 and later, KFlash and others | <https://github.com/meriyah/meriyah> |
 | astring (bundled inside `yt.solver.lib.min.js`) | 1.9.0 | MIT, Copyright (c) 2015, David Bonnet | <https://github.com/davidbonnet/astring> |
 
 Pinned hashes (SHA-256):
 
 | File | SHA-256 |
 | --- | --- |
-| `yt_dlp_ejs-0.8.0-py3-none-any.whl` (PyPI) | `79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4` |
-| `yt.solver.core.min.js` | `18da6ce0758b416e7ae645084f4f8801f9f9d59d6c477c05eaa0ff94ebd8cc00` |
-| `yt.solver.lib.min.js` | `c55987fe697e5b9ee18830163f7af85327e9bb5c3e674b969d38c8d205eaa577` |
+| `yt_dlp_ejs-0.9.0-py3-none-any.whl` (PyPI) | `26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b` |
+| `yt.solver.core.min.js` | `0d53402acfb7633a0cef0f7721a4c6afcaf535e69b9929b3735cd91d86b4d304` |
+| `yt.solver.lib.min.js` | `e6fe4b2737342acc9d89fa5f92d396327f70e4eb440502559dd10698db4eeb92` |
 
 `solver.html`, `solver-page.js` and `solver-worker.js` in the same directory are YFT's own code.
 

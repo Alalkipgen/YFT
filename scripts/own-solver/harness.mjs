@@ -165,8 +165,21 @@ export function challenges(player, vectors) {
 
 function context(lib) {
   const sandbox = vm.createContext({}, CONTEXT_OPTIONS);
+  vm.runInContext(
+    "if (typeof structuredClone !== 'function') { var structuredClone = function (v) { return JSON.parse(JSON.stringify(v)); }; }",
+    sandbox,
+  );
   vm.runInContext(lib, sandbox, { timeout: SOLVE_TIMEOUT_MS });
-  vm.runInContext("var meriyah = lib.meriyah, astring = lib.astring;", sandbox);
+  vm.runInContext(
+    "var _ejsLib = (typeof lib === 'object' && lib && lib.lib) ? lib.lib : lib;" +
+      "var meriyah = _ejsLib.meriyah, astring = _ejsLib.astring;" +
+      "var require = function (id) {" +
+      "  if (id === 'meriyah') return meriyah;" +
+      "  if (id === 'astring') return astring;" +
+      "  throw new Error('Dynamic require of ' + id + ' is not supported');" +
+      "};",
+    sandbox,
+  );
   return sandbox;
 }
 
@@ -175,6 +188,7 @@ export function solveWithEjs({ lib, core }, player, inputs) {
   try {
     const sandbox = context(lib);
     vm.runInContext(core, sandbox, { timeout: SOLVE_TIMEOUT_MS });
+    vm.runInContext("if (typeof jsc !== 'function' && jsc && typeof jsc.default === 'function') { jsc = jsc.default; }", sandbox);
     sandbox.input = JSON.stringify({
       type: "player",
       player,

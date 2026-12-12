@@ -26,9 +26,21 @@ self.onmessage = function (event) {
   try {
     // Indirect eval runs each bundle as global code, exactly as a script tag would.
     var evaluate = eval;
+    if (typeof self.structuredClone !== "function") {
+      self.structuredClone = function (value) { return JSON.parse(JSON.stringify(value)); };
+    }
     evaluate(String(job.lib));
-    evaluate("var meriyah = lib.meriyah, astring = lib.astring;");
+    evaluate(
+      "var _ejsLib = (typeof lib === 'object' && lib && lib.lib) ? lib.lib : lib;" +
+        "var meriyah = _ejsLib.meriyah, astring = _ejsLib.astring;" +
+        "var require = function (id) {" +
+        "  if (id === 'meriyah') return meriyah;" +
+        "  if (id === 'astring') return astring;" +
+        "  throw new Error('Dynamic require of ' + id + ' is not supported');" +
+        "};"
+    );
     evaluate(String(job.core));
+    evaluate("if (typeof jsc !== 'function' && jsc && typeof jsc.default === 'function') { jsc = jsc.default; }");
     reply = JSON.stringify(jsc(JSON.parse(String(job.input))));
   } catch (error) {
     var text = error && error.message ? error.message : String(error);
