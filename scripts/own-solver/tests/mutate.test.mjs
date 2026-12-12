@@ -11,8 +11,12 @@ import { pageContext } from "../harness.mjs";
 
 const lib = readFileSync(new URL("../../../app/src/main/assets/youtube-solver/yt.solver.lib.min.js", import.meta.url), "utf8");
 const cg = vm.createContext({});
+vm.runInContext(
+  "if (typeof structuredClone !== 'function') { var structuredClone = function (v) { return JSON.parse(JSON.stringify(v)); }; }",
+  cg,
+);
 vm.runInContext(lib, cg);
-vm.runInContext("var meriyah = lib.meriyah, astring = lib.astring;", cg);
+vm.runInContext("var _ejsLib = (typeof lib === 'object' && lib && lib.lib) ? lib.lib : lib; var meriyah = _ejsLib.meriyah, astring = _ejsLib.astring;", cg);
 const parse = (text) => vm.runInContext("meriyah.parse", cg)(text, { ranges: false, webcompat: true, loc: false });
 const generate = (ast) => vm.runInContext("astring.generate", cg)(ast);
 M.setStatementParser((src) => parse(src).body);

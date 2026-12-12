@@ -150,8 +150,12 @@ const quickVariant = "phone";
 // ---- a V8 context with the vendored parser + code generator (used only to mutate the AST) ----
 function codegenContext() {
   const ctx = vm.createContext({});
+  vm.runInContext(
+    "if (typeof structuredClone !== 'function') { var structuredClone = function (v) { return JSON.parse(JSON.stringify(v)); }; }",
+    ctx,
+  );
   vm.runInContext(libText, ctx);
-  vm.runInContext("var meriyah = lib.meriyah, astring = lib.astring;", ctx);
+  vm.runInContext("var _ejsLib = (typeof lib === 'object' && lib && lib.lib) ? lib.lib : lib; var meriyah = _ejsLib.meriyah, astring = _ejsLib.astring;", ctx);
   return ctx;
 }
 const cg = codegenContext();

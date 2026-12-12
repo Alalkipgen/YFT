@@ -43,7 +43,7 @@ class LicensesScreenTest {
                 .assert(hasText(notice.license))
         }
         composeRule.onNodeWithContentDescription("Libraries").performScrollTo()
-        composeRule.onNodeWithText("meriyah 6.1.4").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("meriyah 7.4.2").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText(
             "The solver files keep their original license headers. Each library remains " +
                 "under its own license.",

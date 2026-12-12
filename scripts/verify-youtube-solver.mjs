@@ -26,9 +26,23 @@ async function fetchText(url) {
 
 function solve(player, n, sig) {
   const context = vm.createContext({});
+  vm.runInContext(
+    "if (typeof structuredClone !== 'function') { var structuredClone = function (v) { return JSON.parse(JSON.stringify(v)); }; }",
+    context,
+  );
   vm.runInContext(lib, context);
-  vm.runInContext("var meriyah = lib.meriyah, astring = lib.astring;", context);
+  vm.runInContext(
+    "var _ejsLib = (typeof lib === 'object' && lib && lib.lib) ? lib.lib : lib;" +
+      "var meriyah = _ejsLib.meriyah, astring = _ejsLib.astring;" +
+      "var require = function (id) {" +
+      "  if (id === 'meriyah') return meriyah;" +
+      "  if (id === 'astring') return astring;" +
+      "  throw new Error('Dynamic require of ' + id + ' is not supported');" +
+      "};",
+    context,
+  );
   vm.runInContext(core, context);
+  vm.runInContext("if (typeof jsc !== 'function' && jsc && typeof jsc.default === 'function') { jsc = jsc.default; }", context);
   context.input = JSON.stringify({
     type: "player",
     player,
