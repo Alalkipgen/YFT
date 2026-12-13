@@ -1,16 +1,17 @@
 # Session state
 Overwrite this file at each checkpoint (40 lines at most). Never append. History is in git.
 ## Now
-- Branch `work/phase-release-1.0.4`: prepare release 1.0.4 from `main` (PR #17 ejs 0.9.0 solver
-  update, PR #18 youtube-solver library; libraries published as prerelease `lib-1`).
-- `gradle.properties`: `yft.versionName=1.0.4`, `yft.versionCode=1000400` (version code rule).
-- `CHANGELOG.md` has `## [1.0.4]` (Changed: YouTube solver library, Libraries publish; Fixed:
-  YouTube solver ejs 0.9.0); notes in `docs/release/1.0.4.md`.
-- The owner approved releasing 1.0.4 without the phone checks (DECISIONS.md, Testing and
-  release, 2026-12-13).
-## Validation and next steps
-- Green CI on the branch (checkpoint validation, emulator smoke, minified check, preview APK),
-  then a PR to main with a merge commit.
-- Then Release draft on `main` (draft), review the draft's APK, `SHA256SUMS` and certificate line,
-  set `ALLOW_RELEASE=true`, run Release draft with `publish`, set `ALLOW_RELEASE` back to false.
-- After publishing: date the `CHANGELOG.md` section and start the next version's section.
+- 1.0.4 is published (2026-12-13): https://github.com/Alalkipgen/YFT/releases/tag/v1.0.4, from
+  `main` at `d8a0db5` (PR #19), versionCode 1000400.
+- APK `video-downloader-1.0.4.apk`, 7403336 bytes, SHA-256
+  `1421175e19bc6c6762a8418ed61ae893dc6d8fd19a3e55ac792f906740e079db`; `verify-release-apk.sh`
+  passed on the published APK: v2+v3, one signer, release certificate, upgrade-compatible with
+  1.0.3 (same package and signer).
+- Release draft run 49118741172 (draft), publish run 49120873285; `ALLOW_RELEASE` is back to
+  false.
+- The owner approved releasing 1.0.4 without the phone checks (DECISIONS.md, 2026-12-13). Branch
+  CI passed: checkpoint validation, emulator smoke and Android 9 save path, minified check,
+  preview APK.
+## Next steps
+- Owner's phone: the in-app update from 1.0.3 to 1.0.4 and a few YouTube lookups.
+- New work goes under `## [Unreleased]` in `CHANGELOG.md`.

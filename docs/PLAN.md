@@ -5,11 +5,12 @@ What is open now: where things stand, the owner's open decisions, the backlog an
 
 ## Where things stand
 
-- 1.0.1 (2026-10-29), 1.0.2 (2026-11-03) and 1.0.3 (2026-11-10) are released.
-- `main` holds the ejs 0.9.0 solver update (#17) and the youtube-solver library (#18); the
-  libraries are published as prerelease `lib-1`. Branch `work/phase-release-1.0.4` prepares 1.0.4.
-- The owner approved releasing 1.0.4 without the phone checks (DECISIONS.md, Testing and release).
-  Green CI, then merge, a signed release draft, and publish.
+- 1.0.1 (2026-10-29), 1.0.2 (2026-11-03), 1.0.3 (2026-11-10) and 1.0.4 (2026-12-13) are
+  released.
+- `main` holds 1.0.4: the ejs 0.9.0 solver update (#17) and the youtube-solver library (#18); the
+  libraries are published as prerelease `lib-1`. No pull request is open.
+- 1.0.4 was published without the phone checks on the owner's approval (DECISIONS.md, Testing and
+  release). A phone check of 1.0.4 (in-app update from 1.0.3, YouTube lookups) is still open.
 - Weak-answer fill and Instagram's best-first order are enabled in release and previews by the
   owner. Facebook, Instagram, X and VK passed promotion on the census build.
 
