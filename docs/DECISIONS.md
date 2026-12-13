@@ -248,6 +248,10 @@ Old records stay in git history. Feature names follow [GLOSSARY.md](GLOSSARY.md)
   and session; TikTok's VPN runs use New York. Why: like with like. (2026-10-21, New York 2026-10-22)
 - **Every release.** Two previews of one release commit (normal and trial) on the owner's phone,
   then the signed install and upgrade. Why: the release's own flags on a real phone. (2026-10-23)
+- **1.0.4 without phone checks.** The owner approved releasing 1.0.4 (the ejs 0.9.0 solver update
+  and the youtube-solver move) without the previews on the phone or the signed install and upgrade
+  test; CI, the emulator checks and the release workflow's APK checks still apply. Why: the owner
+  asked for the release now. Later releases keep the phone checks. (2026-12-13)
 - **In-app update.** Only release-key builds check; HTTPS only, no token or cookie, signed download
   addresses never logged; checks fail closed. Why: never install a wrong APK. (2026-10-24)
 - **Libraries for other apps.** core-model, extractor-api, extractor-sites and the new
