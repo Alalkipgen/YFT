@@ -10,6 +10,8 @@ one.
 
 ## [Unreleased]
 
+## [1.0.4]
+
 ### Changed
 
 - **YouTube solver library**: the YouTube ejs solver's runner, protocol and files moved into the
@@ -18,6 +20,12 @@ one.
   offline vector in CI.
 - **Libraries publish**: a manual workflow publishes core-model, extractor-api, extractor-sites and
   youtube-solver as jars with sources on a `lib-N` prerelease for other apps.
+
+### Fixed
+
+- **YouTube solver**: the bundled yt-dlp-ejs solver is updated from 0.8.0 to 0.9.0 (meriyah
+  7.4.2, astring 1.9.0). 0.8.0 threw a TypeError while preparing YouTube's newer main and tce
+  player builds, so the weekly Own solver canary failed on them.
 
 ## [1.0.3]
 

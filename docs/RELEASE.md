@@ -1,8 +1,8 @@
 # Release process
 
 The owner's path from a work branch to a signed GitHub release. The permanent release key is in the
-repository secrets. Released so far: 1.0.0 (2026-10-26, the first stable release) and 1.0.1
-(2026-10-29). The steps for 1.0.2 are in [PLAN.md](PLAN.md).
+repository secrets. Released so far: 1.0.0 (2026-10-26, the first stable release), 1.0.1
+(2026-10-29), 1.0.2 (2026-11-03) and 1.0.3 (2026-11-10). What is open is in [PLAN.md](PLAN.md).
 
 ## Release identity
 
@@ -10,7 +10,7 @@ repository secrets. Released so far: 1.0.0 (2026-10-26, the first stable release
 | --- | --- | --- |
 | Display name | Video Downloader | `app_name` |
 | Application ID | `com.alal.yft` | Permanent: APKs are published |
-| Version | `yft.versionName` / `yft.versionCode` in `gradle.properties` | `1.0.2` / `1000200` |
+| Version | `yft.versionName` / `yft.versionCode` in `gradle.properties` | `1.0.4` / `1000400` |
 | Git tag | `v<versionName>` | The release workflow refuses a tag that does not match |
 | Android | minSdk 24 (7.0), targetSdk/compileSdk 35 (15) | |
 | Signature schemes | APK Signature Scheme v2 + v3 | v1 is not needed for minSdk 24; v3 allows key rotation later |

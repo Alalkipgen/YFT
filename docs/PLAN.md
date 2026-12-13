@@ -5,16 +5,13 @@ What is open now: where things stand, the owner's open decisions, the backlog an
 
 ## Where things stand
 
-- 1.0.1 is released (2026-10-29) and 1.0.2 is released (2026-11-03).
-- `main` holds 1.0.2 and the README screenshots change. Work continues on `work/phase-v102-easy`,
-  and PR #16 is open for 1.0.3.
+- 1.0.1 (2026-10-29), 1.0.2 (2026-11-03) and 1.0.3 (2026-11-10) are released.
+- `main` holds the ejs 0.9.0 solver update (#17) and the youtube-solver library (#18); the
+  libraries are published as prerelease `lib-1`. Branch `work/phase-release-1.0.4` prepares 1.0.4.
+- The owner approved releasing 1.0.4 without the phone checks (DECISIONS.md, Testing and release).
+  Green CI, then merge, a signed release draft, and publish.
 - Weak-answer fill and Instagram's best-first order are enabled in release and previews by the
-  owner. Facebook, Instagram and X passed promotion on the census build.
-- VK passed three owner-reported promotion census runs for slots 1–6. See [SESSION_STATE.md](SESSION_STATE.md)
-  for the results and recipe note. The VK fixes, size and Wikimedia fixes, download recovery after
-  app closure, and Android 9's save path in CI are on `work/phase-v102-easy`. The owner reports
-  the requested phone tests passed and approved merge and release as 1.0.3. Keep the existing
-  release configuration; verify CI and the signed release draft before publishing.
+  owner. Facebook, Instagram, X and VK passed promotion on the census build.
 
 ## Open owner decisions
 
