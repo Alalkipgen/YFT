@@ -2,7 +2,7 @@
 
 The owner's path from a work branch to a signed GitHub release. The permanent release key is in the
 repository secrets. Released so far: 1.0.0 (2026-10-26, the first stable release), 1.0.1
-(2026-10-29), 1.0.2 (2026-11-03) and 1.0.3 (2026-11-10). What is open is in [PLAN.md](PLAN.md).
+(2026-10-29), 1.0.2 (2026-11-03), 1.0.3 (2026-11-10) and 1.0.4 (2026-12-13). What is open is in [PLAN.md](PLAN.md).
 
 ## Release identity
 
