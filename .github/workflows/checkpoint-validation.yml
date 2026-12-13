@@ -134,6 +134,16 @@ jobs:
       - name: Master engine tests (extractor-master)
         shell: bash
         run: ./gradlew --no-daemon :extractor-master:test
+      # The YouTube solver in quickjs-ng qjs, as other apps run it outside Android: every offline vector
+      # (scripts/youtube-solver-vectors.json) with the pinned qjs and the cached public players.
+      - name: Cached YouTube players and qjs
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/youtube-solver-cache
+          key: youtube-solver-${{ hashFiles('scripts/youtube-solver-vectors.json', 'scripts/youtube-solver-qjs.sh') }}
+      - name: qjs solver vectors (youtube-solver)
+        shell: bash
+        run: bash scripts/youtube-solver-qjs.sh "$RUNNER_TEMP/youtube-solver-cache"
       - name: Script tests (scripts/tests)
         shell: bash
         env:

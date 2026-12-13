@@ -25,6 +25,8 @@ download sheet's list of lines from the lookup that found the rows; "—" means 
 | Lookup reuse | Reuses a recent lookup's rows for the same video instead of asking again | `SiteLookupCache` | — | — |
 | YouTube session reset | Settings action that forgets YouTube's remembered session and lookups | `YouTubeSessionReset` | — | — |
 | YouTube ejs solver | Main's n/sig solver: runs yt-dlp's ejs scripts on the player script in a WebView | `YouTubePlayerScriptRunner`, `WebViewSolverEngine` | — | — |
+| YouTube solver library | The ejs solver's runner, protocol and files plus a quickjs-ng `qjs` engine, as a plain-JVM library for other apps | `youtube-solver` module, `QjsSolverEngine` | — | — |
+| Libraries publish | Publishes the core-model, extractor-api, extractor-sites and youtube-solver jars with sources on a `lib-N` prerelease | `libs-publish.yml` | — | — |
 | YouTube PoToken maker | Makes YouTube's proof-of-origin token in a WebView (BotGuard) | `BotGuardPoTokenProvider`, `WebViewBotGuardEngine` | — | — |
 | Backup finder | Master: looks for rows only after main fails, while Settings' "Backup finder" is on | `MasterFallbackEngine`, `BrowserMasterFallback`, `BackupFinder` | `yft.masterCapture` (`MASTER_CAPTURE_ENABLED`) | `master: …` |
 | Browser capture | Reads the media addresses of the user's own playback in the visible tab | `CaptureLayer`, `WebViewPlaybackCapture`, `yft-master-capture.js` | with `yft.masterCapture` | `master: one browser-assisted capture requested` |

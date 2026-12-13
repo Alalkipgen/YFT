@@ -24,8 +24,8 @@ RUN = "bash scripts/ci-gradle-memory.sh"
 SETUP_GRADLE = re.compile(r"^(\s*)- uses: gradle/actions/setup-gradle@", re.MULTILINE)
 # Each workflow that sets up Gradle, including the README screenshots workflow, per job that
 # runs Gradle (the emulator smoke workflow's API 34 job and its Android 9 save-path job).
-# The workflows that a push to a work branch does not start are release-draft.yml and
-# master-optin-debug-apk.yml's two jobs.
+# The workflows that a push to a work branch does not start are release-draft.yml,
+# master-optin-debug-apk.yml's two jobs and libs-publish.yml.
 USES = {
     "checkpoint-validation.yml": 1,
     "emulator-smoke.yml": 2,
@@ -34,6 +34,7 @@ USES = {
     "minified-check.yml": 1,
     "release-draft.yml": 1,
     "master-optin-debug-apk.yml": 2,
+    "libs-publish.yml": 1,
 }
 
 GRADLE_CLIENT = ["java", "-Xmx64m", "-Xms64m", "-classpath", "gradle-wrapper.jar",

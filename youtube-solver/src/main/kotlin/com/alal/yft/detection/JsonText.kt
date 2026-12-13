@@ -1,7 +1,7 @@
 package com.alal.yft.detection
 
 /** Hand-written JSON text for the offscreen host pages, so script text is escaped exactly once. */
-internal object JsonText {
+object JsonText {
     private val HEX = "0123456789abcdef".toCharArray()
 
     /**

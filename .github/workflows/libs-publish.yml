@@ -1,0 +1,97 @@
+name: Libraries publish
+
+# Publishes YFT's plain-JVM libraries for other apps (Auto Flow's link import): core-model,
+# extractor-api, extractor-sites and youtube-solver as yft-<module>-<N>.jar with -sources.jar and
+# SHA256SUMS, on a prerelease tagged lib-<N>. Runs by hand only, from main, after the same tests the
+# checkpoint runs for these modules and the qjs solver vectors. The app's releases are untouched:
+# the updater ignores prereleases, and lib-<N> is cut rarely, so it never crowds the stable releases
+# out of the updater's releases?per_page=10.
+
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: "Library release number N (tag lib-N); never reuse one"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: libs-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Release number
+        id: number
+        shell: bash
+        env:
+          NUMBER: ${{ inputs.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$NUMBER" =~ ^[1-9][0-9]{0,3}$ ]] || { echo "::error::N must be a positive number, got '$NUMBER'"; exit 1; }
+          if gh release view "lib-$NUMBER" >/dev/null 2>&1; then
+            echo "::error::lib-$NUMBER exists; a published library never changes"; exit 1
+          fi
+          echo "n=$NUMBER" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: CI Gradle memory
+        shell: bash
+        run: bash scripts/ci-gradle-memory.sh
+      - name: Library tests
+        shell: bash
+        run: ./gradlew --no-daemon :core-model:test :extractor-api:test :extractor-sites:test
+      - name: qjs solver vectors (youtube-solver)
+        shell: bash
+        run: bash scripts/youtube-solver-qjs.sh
+      - name: Jars and sources
+        shell: bash
+        env:
+          N: ${{ steps.number.outputs.n }}
+        run: |
+          modules=(core-model extractor-api extractor-sites youtube-solver)
+          tasks=()
+          for m in "${modules[@]}"; do tasks+=(":$m:jar" ":$m:sourcesJar"); done
+          ./gradlew --no-daemon "${tasks[@]}"
+          mkdir -p out
+          for m in "${modules[@]}"; do
+            jar="$(ls "$m"/build/libs/*.jar | grep -v -- '-sources\.jar$' | head -n 1)"
+            src="$(ls "$m"/build/libs/*-sources.jar | head -n 1)"
+            cp "$jar" "out/yft-$m-$N.jar"
+            cp "$src" "out/yft-$m-$N-sources.jar"
+          done
+          (cd out && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+      - name: Prerelease lib-N
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ steps.number.outputs.n }}
+        run: |
+          {
+            echo "YFT libraries $N from ${GITHUB_SHA:0:7}: plain JVM 17 jars (Kotlin 2.0.21, kotlinx-coroutines 1.9.0)."
+            echo
+            echo "| Module | What it holds |"
+            echo "|---|---|"
+            echo "| core-model | shared value types |"
+            echo "| extractor-api | the adapter boundary, ExtractorHttpClient and the bounded JSON parser |"
+            echo "| extractor-sites | the YouTube, Facebook, TikTok and other site adapters |"
+            echo "| youtube-solver | YouTubePlayerScriptRunner, the ejs solver files and QjsSolverEngine |"
+            echo
+            echo "Not an app release; the app's updater ignores it. MIT (YFT), yt-dlp ejs Unlicense (with meriyah ISC and astring MIT)."
+          } > notes.md
+          gh release create "lib-$N" out/* --prerelease --target "$GITHUB_SHA" --title "Libraries $N" --notes-file notes.md

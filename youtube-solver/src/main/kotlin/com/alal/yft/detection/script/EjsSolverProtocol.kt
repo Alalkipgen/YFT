@@ -13,7 +13,7 @@ import com.alal.yft.extractor.api.json.get
  * per request kind. Encoding is hand-written so the player text is escaped exactly once, and
  * decoding goes through the bounded parser because the output crosses a script-engine boundary.
  */
-internal object EjsSolverProtocol {
+object EjsSolverProtocol {
     /** Upper bound for one solver output, which may carry a preprocessed copy of the player. */
     const val MAX_OUTPUT_CHARS: Int = 12 * 1024 * 1024
 
