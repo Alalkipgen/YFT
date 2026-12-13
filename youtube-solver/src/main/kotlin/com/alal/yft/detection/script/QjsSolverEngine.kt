@@ -37,7 +37,8 @@ class QjsSolverEngine(
         val script = hostScript() ?: return null
         val process = try {
             ProcessBuilder(qjs.path, "--std", "-C", script.path)
-                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                // Redirect.DISCARD is Java 9 and only on newer Android: the same file it names, by hand.
+                .redirectError(ProcessBuilder.Redirect.to(File(if (File.separatorChar == '\\') "NUL" else "/dev/null")))
                 .start()
         } catch (_: IOException) {
             return null
@@ -48,7 +49,7 @@ class QjsSolverEngine(
                 val output = try {
                     process.outputStream.use { it.write(input.toByteArray(Charsets.UTF_8)) }
                     // UTF-8 never takes fewer bytes than chars, so this bound keeps any output within the char cap.
-                    val bytes = process.inputStream.use { it.readNBytes(maxOutputChars * 4 + 1) }
+                    val bytes = process.inputStream.use { readAtMost(it, maxOutputChars * 4 + 1) }
                     val code = process.waitFor()
                     val text = bytes.toString(Charsets.UTF_8)
                     text.takeIf { code == 0 && it.isNotBlank() && it.length <= maxOutputChars }
@@ -88,6 +89,18 @@ class QjsSolverEngine(
         } catch (_: IOException) {
             null
         }
+    }
+
+    /** Up to [limit] bytes of [input] (InputStream.readNBytes is Java 9+ and not on older Android). */
+    private fun readAtMost(input: java.io.InputStream, limit: Int): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(64 * 1024)
+        while (out.size() < limit) {
+            val n = input.read(buffer, 0, minOf(buffer.size, limit - out.size()))
+            if (n < 0) break
+            out.write(buffer, 0, n)
+        }
+        return out.toByteArray()
     }
 
     private fun resource(name: String): String? =
