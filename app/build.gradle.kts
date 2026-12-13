@@ -440,6 +440,7 @@ dependencies {
     implementation(project(":extractor-api"))
     implementation(project(":extractor-generic"))
     implementation(project(":extractor-sites"))
+    implementation(project(":youtube-solver"))
     implementation(project(":extractor-master-android"))
 
     implementation(libs.androidx.core.ktx)

@@ -10,6 +10,15 @@ one.
 
 ## [Unreleased]
 
+### Changed
+
+- **YouTube solver library**: the YouTube ejs solver's runner, protocol and files moved into the
+  new plain-JVM `youtube-solver` module, which the app uses; the app's behaviour is unchanged. The
+  module adds `QjsSolverEngine`, which runs the same solver in quickjs-ng `qjs` and must solve every
+  offline vector in CI.
+- **Libraries publish**: a manual workflow publishes core-model, extractor-api, extractor-sites and
+  youtube-solver as jars with sources on a `lib-N` prerelease for other apps.
+
 ## [1.0.3]
 
 ### Added

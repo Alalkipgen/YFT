@@ -158,10 +158,10 @@ class YouTubePlayerScriptRunner(
                 "([A-Za-z0-9_-]+(?:\\.vflset)?/)*base\\.js$",
         )
 
-        internal fun playerIdOf(url: String): String? =
+        fun playerIdOf(url: String): String? =
             PLAYER_URL.matchEntire(url)?.groupValues?.get(1)
 
-        internal fun mainPlayerUrl(playerId: String): String =
+        fun mainPlayerUrl(playerId: String): String =
             "$PLAYER_ORIGIN$playerId/$MAIN_VARIANT"
     }
 }

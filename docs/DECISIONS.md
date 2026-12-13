@@ -250,3 +250,10 @@ Old records stay in git history. Feature names follow [GLOSSARY.md](GLOSSARY.md)
   then the signed install and upgrade. Why: the release's own flags on a real phone. (2026-10-23)
 - **In-app update.** Only release-key builds check; HTTPS only, no token or cookie, signed download
   addresses never logged; checks fail closed. Why: never install a wrong APK. (2026-10-24)
+- **Libraries for other apps.** core-model, extractor-api, extractor-sites and the new
+  youtube-solver module are published as plain JVM 17 jars with sources on prereleases `lib-N`
+  (`libs-publish.yml`, by hand from `main`), never on the app's releases; a published `lib-N` never
+  changes. The YouTube solver runner and the ejs files live in youtube-solver so the app and other
+  apps run the same code; `QjsSolverEngine` runs them in quickjs-ng `qjs` 0.18.0 outside Android,
+  checked against every offline vector in CI. Why: Auto Flow's link import uses YFT's adapters
+  without copying them, and app releases still need the phone checks. (2026-12-13)
